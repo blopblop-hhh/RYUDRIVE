@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>RYUDRIVE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
+  
+  <style>
+    :root {
+      /* Material You Palette - Light */
+      --md-primary: #6750A4;
+      --md-on-primary: #FFFFFF;
+      --md-primary-container: #EADDFF;
+      --md-on-primary-container: #21005D;
+      
+      --md-secondary: #625B71;
+      --md-surface: #FEF7FF;
+      --md-surface-variant: #F3EDF7;
+      --md-on-surface: #1D1B20;
+      --md-on-surface-variant: #49454F;
+      
+      --md-outline: #79747E;
+      --md-outline-variant: #CAC4D0;
+      
+      --md-error: #B3261E;
+      --md-error-container: #F9DEDC;
+      --md-on-error-container: #410E0B;
+      
+      --md-success: #006A67;
+      --md-success-container: #9EF2ED;
+      --md-on-success-container: #00201F;
+
+      --md-shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+      --md-shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+      --md-shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+      
+      --md-radius-sm: 12px;
+      --md-radius-md: 20px;
+      --md-radius-lg: 32px;
+      --md-radius-pill: 999px;
+      
+      --md-transition: 0.3s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        /* Material You Palette - Dark */
+        --md-primary: #D0BCFF;
+        --md-on-primary: #381E72;
+        --md-primary-container: #4F378B;
+        --md-on-primary-container: #EADDFF;
+        
+        --md-secondary: #CCC2DC;
+        --md-surface: #141218;
+        --md-surface-variant: #211F26;
+        --md-on-surface: #E6E0E9;
+        --md-on-surface-variant: #CAC4D0;
+        
+        --md-outline: #938F99;
+        --md-outline-variant: #49454F;
+        
+        --md-error: #F2B8B5;
+        --md-error-container: #8C1D18;
+        --md-on-error-container: #F9DEDC;
+        
+        --md-success: #83D6D1;
+        --md-success-container: #00504E;
+        --md-on-success-container: #9EF2ED;
+
+        --md-shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
+        --md-shadow-md: 0 4px 12px rgba(0,0,0,0.3);
+        --md-shadow-lg: 0 8px 24px rgba(0,0,0,0.5);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    
+    body {
+      font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+      background-color: var(--md-surface);
+      color: var(--md-on-surface);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color var(--md-transition), color var(--md-transition);
+      line-height: 1.5;
+    }
+
+    .material-symbols-rounded {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      user-select: none;
+    }
+
+    /* App Bar (Glassmorphism) */
+    .app-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--md-surface) 80%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--md-outline-variant);
+      padding: 0 24px;
+    }
+    
+    .app-bar-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+      color: var(--md-primary);
+    }
+
+    .brand .material-symbols-rounded { font-size: 32px; }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      color: var(--md-on-surface-variant);
+      width: 44px;
+      height: 44px;
+      border-radius: var(--md-radius-pill);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background var(--md-transition), color var(--md-transition);
+    }
+    
+    .icon-btn:hover { background: var(--md-surface-variant); color: var(--md-on-surface); }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 900px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Cards Base */
+    .card {
+      background: var(--md-surface-variant);
+      border-radius: var(--md-radius-lg);
+      padding: 32px;
+      box-shadow: var(--md-shadow-sm);
+      transition: transform var(--md-transition), box-shadow var(--md-transition);
+    }
+
+    /* Login Section */
+    .login-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 50vh;
+    }
+    
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--md-surface-variant);
+      border: 1px solid var(--md-outline-variant);
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .login-header .icon-bg {
+      width: 64px;
+      height: 64px;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    .login-header h1 { font-size: 1.5rem; font-weight: 600; margin-bottom: 8px; }
+    .login-header p { color: var(--md-on-surface-variant); font-size: 0.95rem; }
+
+    .form-group { margin-bottom: 20px; }
+    .form-label { 
+      display: block; 
+      font-size: 0.85rem; 
+      font-weight: 500; 
+      color: var(--md-on-surface-variant); 
+      margin-bottom: 8px; 
+      margin-left: 4px;
+    }
+    
+    .form-input {
+      width: 100%;
+      padding: 16px;
+      background: var(--md-surface);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--md-radius-sm);
+      color: var(--md-on-surface);
+      font-family: inherit;
+      font-size: 1rem;
+      transition: border-color var(--md-transition), box-shadow var(--md-transition);
+    }
+    
+    .form-input:focus {
+      outline: none;
+      border-color: var(--md-primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-primary) 20%, transparent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: var(--md-radius-pill);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all var(--md-transition);
+    }
+
+    .btn-primary {
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      width: 100%;
+    }
+    
+    .btn-primary:hover {
+      background: color-mix(in srgb, var(--md-primary) 90%, black);
+      box-shadow: var(--md-shadow-md);
+    }
+
+    .btn-primary:disabled {
+      background: var(--md-outline-variant);
+      color: var(--md-on-surface-variant);
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Dashboard */
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    
+    .dashboard-title { font-size: 1.5rem; font-weight: 600; }
+
+    /* Upload Zone */
+    .upload-zone {
+      border: 2px dashed var(--md-outline);
+      border-radius: var(--md-radius-md);
+      padding: 48px 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--md-transition);
+      background: var(--md-surface);
+    }
+
+    .upload-zone:hover, .upload-zone.dragover {
+      border-color: var(--md-primary);
+      background: var(--md-primary-container);
+    }
+
+    .upload-zone .material-symbols-rounded {
+      font-size: 56px;
+      color: var(--md-primary);
+      margin-bottom: 16px;
+    }
+
+    .upload-zone h3 { font-size: 1.1rem; font-weight: 500; margin-bottom: 8px; }
+    .upload-zone p { color: var(--md-on-surface-variant); font-size: 0.95rem; }
+    .upload-zone span { color: var(--md-primary); font-weight: 600; }
+
+    /* Progress Bar */
+    .progress-container {
+      margin-top: 24px;
+      display: none;
+      background: var(--md-surface);
+      border-radius: var(--md-radius-pill);
+      overflow: hidden;
+      height: 8px;
+      border: 1px solid var(--md-outline-variant);
+    }
+    
+    .progress-container.active { display: block; }
+    
+    .progress-bar {
+      height: 100%;
+      background: var(--md-primary);
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+
+    /* File List */
+    .file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .file-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--md-surface);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--md-radius-md);
+      padding: 16px;
+      transition: all var(--md-transition);
+    }
+
+    .file-item:hover {
+      border-color: var(--md-outline);
+      box-shadow: var(--md-shadow-sm);
+      transform: translateY(-2px);
+    }
+
+    .file-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--md-radius-sm);
+      background: var(--md-surface-variant);
+      color: var(--md-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .file-info { flex: 1; min-width: 0; }
+    
+    .file-name {
+      font-weight: 600;
+      font-size: 1rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--md-on-surface);
+    }
+
+    .file-meta {
+      display: flex;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--md-on-surface-variant);
+      margin-top: 4px;
+    }
+
+    .file-actions {
+      display: flex;
+      gap: 4px;
+    }
+
+    .action-btn {
+      background: transparent;
+      border: none;
+      color: var(--md-on-surface-variant);
+      width: 40px;
+      height: 40px;
+      border-radius: var(--md-radius-pill);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all var(--md-transition);
+    }
+
+    .action-btn:hover { background: var(--md-surface-variant); color: var(--md-primary); }
+    .action-btn.delete:hover { background: var(--md-error-container); color: var(--md-error); }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 24px;
+      background: var(--md-surface-variant);
+      color: var(--md-on-surface);
+      border-radius: var(--md-radius-md);
+      box-shadow: var(--md-shadow-lg);
+      font-size: 0.95rem;
+      font-weight: 500;
+      animation: toast-in 0.3s cubic-bezier(0.2, 0, 0, 1);
+      border: 1px solid var(--md-outline-variant);
+    }
+
+    @keyframes toast-in {
+      from { opacity: 0; transform: translateY(20px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .toast.success .material-symbols-rounded { color: var(--md-success); }
+    .toast.error .material-symbols-rounded { color: var(--md-error); }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 600px) {
+      .card { padding: 24px; }
+      .file-actions { flex-direction: column; }
+      .file-meta { flex-direction: column; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-bar">
+    <div class="app-bar-inner">
+      <div class="brand">
+        <span class="material-symbols-rounded">cloud</span>
+        RYUDRIVE
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <button class="icon-btn" id="themeToggle" title="Toggle Theme">
+          <span class="material-symbols-rounded" id="themeIcon">dark_mode</span>
+        </button>
+        <button class="icon-btn hidden" id="logoutBtn" title="Logout">
+          <span class="material-symbols-rounded">logout</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- LOGIN SECTION -->
+    <section id="loginSection" class="login-wrapper">
+      <div class="card login-card">
+        <div class="login-header">
+          <div class="icon-bg">
+            <span class="material-symbols-rounded" style="font-size: 32px;">admin_panel_settings</span>
+          </div>
+          <h1>Admin Access</h1>
+          <p>Masuk untuk mengelola file di RyuDrive.</p>
+        </div>
+        <form id="loginForm">
+          <div class="form-group">
+            <label class="form-label">Username</label>
+            <input type="text" id="username" class="form-input" placeholder="Masukkan username" required autocomplete="username">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" id="password" class="form-input" placeholder="Masukkan password" required autocomplete="current-password">
+          </div>
+          <button type="submit" class="btn btn-primary" id="loginBtn">
+            <span class="material-symbols-rounded">login</span>
+            Masuk
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- DASHBOARD SECTION (Admin) -->
+    <section id="dashboardSection" class="hidden">
+      <div class="dashboard-header">
+        <h2 class="dashboard-title">Dashboard</h2>
+      </div>
+      
+      <div class="card">
+        <div class="upload-zone" id="uploadZone">
+          <input type="file" id="fileInput" class="hidden" multiple>
+          <span class="material-symbols-rounded">cloud_upload</span>
+          <h3>Upload File Baru</h3>
+          <p>Drag & drop file ke sini, atau <span>pilih file</span></p>
+        </div>
+        <div class="progress-container" id="progressContainer">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 24px;">
+        <h3 style="margin-bottom: 16px; font-weight: 600;">Daftar File (Admin)</h3>
+        <div class="file-list" id="adminFileList"></div>
+      </div>
+    </section>
+
+    <!-- PUBLIC SECTION (Guest) -->
+    <section id="publicSection" class="hidden">
+      <div class="dashboard-header">
+        <h2 class="dashboard-title">File Publik</h2>
+      </div>
+      <div class="card">
+        <div class="file-list" id="publicFileList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    // --- STATE & INIT ---
+    const state = { isAdmin: false, files: [] };
+    const api = {
+      login: '/api/login',
+      logout: '/api/logout',
+      files: '/api/files',
+      upload: '/api/upload',
+      del: '/api/delete'
+    };
+
+    // DOM Elements
+    const els = {
+      loginSection: document.getElementById('loginSection'),
+      dashboardSection: document.getElementById('dashboardSection'),
+      publicSection: document.getElementById('publicSection'),
+      loginForm: document.getElementById('loginForm'),
+      loginBtn: document.getElementById('loginBtn'),
+      logoutBtn: document.getElementById('logoutBtn'),
+      uploadZone: document.getElementById('uploadZone'),
+      fileInput: document.getElementById('fileInput'),
+      progressContainer: document.getElementById('progressContainer'),
+      progressBar: document.getElementById('progressBar'),
+      adminFileList: document.getElementById('adminFileList'),
+      publicFileList: document.getElementById('publicFileList'),
+      themeToggle: document.getElementById('themeToggle'),
+      themeIcon: document.getElementById('themeIcon')
+    };
+
+    // --- UTILS ---
+    function formatBytes(bytes) {
+      if (bytes === 0) return '0 B';
+      const k = 1024, sizes = ['B', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+    }
+
+    function formatDate(iso) {
+      return new Date(iso).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    }
+
+    function showToast(msg, type = 'success') {
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      const icon = type === 'success' ? 'check_circle' : 'error';
+      toast.innerHTML = `<span class="material-symbols-rounded">${icon}</span> ${msg}`;
+      document.getElementById('toastContainer').appendChild(toast);
+      
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(20px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    // Cek Response API (Anti-Error HTML)
+    async function safeFetch(url, options) {
+      const res = await fetch(url, options);
+      const text = await res.text();
+      try {
+        const data = JSON.parse(text);
+        if (!res.ok) throw new Error(data.error || 'Terjadi kesalahan server');
+        return data;
+      } catch (e) {
+        if (!res.ok) throw new Error(`Server Error (${res.status})`);
+        throw new Error('Response tidak valid dari server');
+      }
+    }
+
+    // --- RENDER UI ---
+    function renderFiles(files, isAdminList) {
+      const container = isAdminList ? els.adminFileList : els.publicFileList;
+      container.innerHTML = '';
+
+      if (files.length === 0) {
+        container.innerHTML = `
+          <div style="text-align: center; padding: 40px 20px; color: var(--md-on-surface-variant);">
+            <span class="material-symbols-rounded" style="font-size: 48px; opacity: 0.5; margin-bottom: 16px;">folder_open</span>
+            <p>Belum ada file yang diupload.</p>
+          </div>`;
+        return;
+      }
+
+      files.forEach(file => {
+        const el = document.createElement('div');
+        el.className = 'file-item';
+        
+        const isImage = /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(file.pathname);
+        
+        el.innerHTML = `
+          <div class="file-icon">
+            <span class="material-symbols-rounded">${isImage ? 'image' : 'draft'}</span>
+          </div>
+          <div class="file-info">
+            <div class="file-name">${file.pathname}</div>
+            <div class="file-meta">
+              <span>${formatBytes(file.size)}</span>
+              <span>${formatDate(file.uploadedAt)}</span>
+            </div>
+          </div>
+          <div class="file-actions">
+            <button class="action-btn" onclick="copyLink('${file.url}')" title="Copy Link">
+              <span class="material-symbols-rounded">link</span>
+            </button>
+            <a href="${file.url}" target="_blank" class="action-btn" title="Download" style="text-decoration: none;">
+              <span class="material-symbols-rounded">download</span>
+            </a>
+            ${isAdminList ? `
+            <button class="action-btn delete" onclick="deleteFile('${file.pathname}')" title="Hapus">
+              <span class="material-symbols-rounded">delete</span>
+            </button>` : ''}
+          </div>
+        `;
+        container.appendChild(el);
+      });
+    }
+
+    // --- ACTIONS ---
+    window.copyLink = async (url) => {
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast('Link berhasil disalin!', 'success');
+      } catch { showToast('Gagal menyalin link', 'error'); }
+    };
+
+    window.deleteFile = async (pathname) => {
+      if (!confirm(`Yakin mau hapus ${pathname}?`)) return;
+      try {
+        await safeFetch(api.del, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pathname })
+        });
+        showToast('File berhasil dihapus', 'success');
+        loadFiles();
+      } catch (e) { showToast(e.message, 'error'); }
+    };
+
+    // --- THEME ---
+    function initTheme() {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.style.colorScheme = 'dark';
+        els.themeIcon.textContent = 'light_mode';
+      } else {
+        document.documentElement.style.colorScheme = 'light';
+        els.themeIcon.textContent = 'dark_mode';
+      }
+    }
+
+    els.themeToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.style.colorScheme === 'dark';
+      document.documentElement.style.colorScheme = isDark ? 'light' : 'dark';
+      els.themeIcon.textContent = isDark ? 'dark_mode' : 'light_mode';
+      localStorage.setItem('theme', isDark ? 'light' : 'dark');
+    });
+
+    // --- AUTH LOGIC ---
+    async function checkAuth() {
+      const isAdmin = localStorage.getItem('ryu_admin') === 'true';
+      if (isAdmin) {
+        setMode(true);
+      } else {
+        setMode(false);
+      }
+      loadFiles();
+    }
+
+    function setMode(admin) {
+      state.isAdmin = admin;
+      els.loginSection.classList.toggle('hidden', admin);
+      els.dashboardSection.classList.toggle('hidden', !admin);
+      els.publicSection.classList.toggle('hidden', admin);
+      els.logoutBtn.classList.toggle('hidden', !admin);
+    }
+
+    els.loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const u = document.getElementById('username').value;
+      const p = document.getElementById('password').value;
+      
+      els.loginBtn.disabled = true;
+      els.loginBtn.innerHTML = `<span class="material-symbols-rounded" style="animation: spin 1s linear infinite">sync</span> Memproses...`;
+
+      try {
+        const data = await safeFetch(api.login, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: u, password: p })
+        });
+        
+        if (data.ok) {
+          localStorage.setItem('ryu_admin', 'true');
+          showToast('Login berhasil!', 'success');
+          setMode(true);
+          loadFiles();
+        }
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        els.loginBtn.disabled = false;
+        els.loginBtn.innerHTML = `<span class="material-symbols-rounded">login</span> Masuk`;
+      }
+    });
+
+    els.logoutBtn.addEventListener('click', async () => {
+      try {
+        await safeFetch(api.logout, { method: 'POST' });
+        localStorage.removeItem('ryu_admin');
+        setMode(false);
+        showToast('Berhasil logout', 'success');
+        loadFiles();
+      } catch (e) { showToast(e.message, 'error'); }
+    });
+
+    // --- FILE LOGIC ---
+    async function loadFiles() {
+      try {
+        const data = await safeFetch(api.files);
+        state.files = data.files || [];
+        renderFiles(state.files, true);
+        renderFiles(state.files, false);
+      } catch (e) {
+        console.error("Gagal load files:", e);
+        // Jangan tampilin toast kalau cuma gagal load awal biar gak spam
+      }
+    }
+
+    // --- UPLOAD LOGIC ---
+    els.uploadZone.addEventListener('click', () => els.fileInput.click());
+    
+    els.uploadZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      els.uploadZone.classList.add('dragover');
+    });
+    
+    els.uploadZone.addEventListener('dragleave', () => els.uploadZone.classList.remove('dragover'));
+    
+    els.uploadZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      els.uploadZone.classList.remove('dragover');
+      if (e.dataTransfer.files.length) handleUpload(e.dataTransfer.files);
+    });
+
+    els.fileInput.addEventListener('change', (e) => {
+      if (e.target.files.length) handleUpload(e.target.files);
+    });
+
+    async function handleUpload(files) {
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        const formData = new FormData();
+        formData.append('file', file);
+
+        els.progressContainer.classList.add('active');
+        els.progressBar.style.width = '0%';
+
+        try {
+          await new Promise((resolve, reject) => {
+            const xhr = new XMLHttpRequest();
+            xhr.open('POST', api.upload);
+            
+            xhr.upload.onprogress = (e) => {
+              if (e.lengthComputable) {
+                const pct = Math.round((e.loaded / e.total) * 100);
+                els.progressBar.style.width = pct + '%';
+              }
+            };
+
+            xhr.onload = () => {
+              if (xhr.status >= 200 && xhr.status < 300) resolve();
+              else reject(new Error(`Gagal upload: ${xhr.status}`));
+            };
+            xhr.onerror = () => reject(new Error('Network Error'));
+            xhr.send(formData);
+          });
+          
+          showToast(`${file.name} berhasil diupload!`, 'success');
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+      }
+      
+      els.progressContainer.classList.remove('active');
+      els.fileInput.value = '';
+      loadFiles();
+    }
+
+    // --- INIT APP ---
+    initTheme();
+    checkAuth();
+  </script>
+</body>
+</html>
